@@ -79,14 +79,14 @@ const Restaurants = () => {
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.5 }}
           className={`flex overflow-x-auto gap-2 pb-4 mb-8 hide-scrollbar ${showFilters ? '' : 'hidden md:flex'}`}>
           {categories.map((cat, i) => (
-            <motion.button key={cat} onClick={() => setActiveFilter(cat)} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
-              className={`px-5 py-2.5 rounded-xl whitespace-nowrap text-sm font-semibold transition-all ${
+            <button key={cat} onClick={() => setActiveFilter(cat)}
+              className={`px-5 py-2.5 rounded-xl whitespace-nowrap text-sm font-semibold transition-all hover:scale-105 active:scale-95 ${
                 activeFilter === cat
                   ? 'bg-gradient-to-r from-accent to-accent-2 text-white shadow-lg shadow-accent/30'
                   : 'bg-surface border border-white/8 text-gray-400 hover:text-white hover:border-accent/30'
               }`}>
               {cat}
-            </motion.button>
+            </button>
           ))}
         </motion.div>
 
@@ -99,11 +99,10 @@ const Restaurants = () => {
           <div className={`grid gap-6 ${viewMode === 'grid' ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3' : 'grid-cols-1 max-w-3xl'}`}>
             <AnimatePresence mode="popLayout">
               {restaurants.map((r, i) => (
-                <motion.div key={r._id} layout initial={{ opacity: 0, y: 30, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.5, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] }}
-                  whileHover={{ y: -8, scale: 1.02 }}
+                <motion.div key={r._id} layout initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.4, delay: i * 0.05 }}
                   onClick={() => navigate(`/restaurants/${r._id}`)}
-                  className={`glass-card overflow-hidden cursor-pointer group flex ${viewMode === 'list' ? 'flex-row h-48' : 'flex-col'}`}>
+                  className={`glass-card overflow-hidden cursor-pointer group hover:-translate-y-2 hover:scale-[1.01] transition-transform duration-300 flex ${viewMode === 'list' ? 'flex-row h-48' : 'flex-col'}`}>
                   <div className={`relative overflow-hidden ${viewMode === 'list' ? 'w-2/5 h-full' : 'h-52 w-full'}`}>
                     <img src={r.images?.[0] || 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80'}
                       alt={r.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />

@@ -72,7 +72,7 @@ const Home = () => {
 
   return (
     <div className="min-h-screen bg-background text-white font-sans selection:bg-accent/30 overflow-hidden noise-overlay">
-      <ParticleField count={50} />
+      <ParticleField count={30} />
       <div className="fixed inset-0 pointer-events-none z-0">
         <div className="ambient-orb ambient-orb-1 top-[-20%] left-[-10%]" />
         <div className="ambient-orb ambient-orb-2 bottom-[-15%] right-[-10%]" />
@@ -228,7 +228,7 @@ const Home = () => {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {restaurants.slice(0, 6).map((r, idx) => (
-                <motion.div key={r._id} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} whileHover={{ y: -10, scale: 1.02 }} viewport={{ once: true }} transition={{ type: 'spring', stiffness: 300, delay: idx * 0.08 }} onClick={() => navigate(`/restaurants/${r._id}`)} className="glass-card overflow-hidden cursor-pointer group">
+                <motion.div key={r._id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: idx * 0.05 }} onClick={() => navigate(`/restaurants/${r._id}`)} className="glass-card overflow-hidden cursor-pointer group hover:-translate-y-2 hover:scale-[1.01] transition-transform duration-300">
                   <div className="relative h-56 overflow-hidden">
                     <img src={r.images?.[0] || 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80'} alt={r.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                     <div className="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-80" />

@@ -34,23 +34,21 @@ const CuisineExplorer = ({ restaurants = [] }) => {
         {/* Cuisine pills */}
         <div className="flex flex-wrap justify-center gap-3 mb-10">
           {cuisines.map((c) => (
-            <motion.button
+            <button
               key={c.id}
               onClick={() => setActive(active === c.id ? null : c.id)}
-              whileHover={{ scale: 1.08, y: -3 }}
-              whileTap={{ scale: 0.95 }}
-              className={`relative px-6 py-3.5 rounded-2xl text-sm font-bold transition-all duration-300 flex items-center gap-3 group ${
+              className={`relative px-6 py-3.5 rounded-2xl text-sm font-bold transition-all duration-300 flex items-center gap-3 group hover:scale-105 hover:-translate-y-1 active:scale-95 ${
                 active === c.id
                   ? `bg-gradient-to-r ${c.color} text-white shadow-lg shadow-accent/20`
                   : 'bg-surface border border-white/8 text-gray-300 hover:border-white/20'
               }`}
             >
-              <span className="text-xl group-hover:animate-bounce">{c.emoji}</span>
+              <span className="text-xl">{c.emoji}</span>
               <span>{c.name}</span>
               {active === c.id && (
-                <motion.div layoutId="cuisine-dot" className="w-2 h-2 rounded-full bg-white" />
+                <div className="w-2 h-2 rounded-full bg-white" />
               )}
-            </motion.button>
+            </button>
           ))}
         </div>
 
