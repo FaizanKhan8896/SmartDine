@@ -28,6 +28,7 @@ body {
   overflow-x: hidden;
   margin: 0;
   padding: 0;
+  text-rendering: optimizeLegibility;
 }
 
 /* ========== PREMIUM GLASSMORPHISM ========== */
@@ -40,6 +41,8 @@ body {
   transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
   overflow: hidden;
+  will-change: transform;
+  transform: translateZ(0);
 }
 .glass-card::before {
   content: '';
@@ -70,6 +73,8 @@ body {
   position: relative;
   overflow: hidden;
   transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  transform: translateZ(0);
 }
 .glass-card-shimmer::after {
   content: '';
@@ -292,6 +297,8 @@ body {
   filter: blur(100px);
   pointer-events: none;
   opacity: 0.15;
+  will-change: transform;
+  transform: translateZ(0);
 }
 .ambient-orb-1 {
   width: 500px;
