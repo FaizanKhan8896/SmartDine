@@ -46,7 +46,7 @@ const AdminLogin = () => {
         initial={{ opacity: 0, y: 30, scale: 0.95 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="w-full max-w-md p-8 mx-4 relative z-10 rounded-2xl"
+        className="w-full max-w-md p-6 sm:p-8 mx-4 relative z-10 rounded-2xl"
         style={{
           background: 'linear-gradient(135deg, rgba(17, 24, 39, 0.9), rgba(17, 24, 39, 0.7))',
           backdropFilter: 'blur(24px)',

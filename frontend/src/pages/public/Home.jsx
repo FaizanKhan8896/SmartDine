@@ -89,7 +89,7 @@ const Home = () => {
               <motion.div variants={fadeUp} className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-accent/10 border border-accent/20 text-accent text-sm font-semibold mb-8">
                 <Sparkles size={14} /> AI-Powered Restaurant Platform
               </motion.div>
-              <motion.h1 variants={fadeUp} className="text-5xl md:text-6xl lg:text-7xl font-black tracking-tight mb-6 leading-[1.05]">
+              <motion.h1 variants={fadeUp} className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight mb-6 leading-[1.05]">
                 Elevate Your<br />
                 <TypewriterText
                   words={['Dining Experience', 'Table Booking', 'Food Discovery', 'AI Recommendations']}
@@ -115,7 +115,7 @@ const Home = () => {
                 </button>
               </motion.div>
             </motion.div>
-            <motion.div initial={{ opacity: 0, scale: 0.8, rotate: -5 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1.2, delay: 0.3, type: 'spring' }} className="w-72 h-72 md:w-96 md:h-96 relative flex-shrink-0">
+            <motion.div initial={{ opacity: 0, scale: 0.8, rotate: -5 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1.2, delay: 0.3, type: 'spring' }} className="hidden sm:block w-56 h-56 sm:w-72 sm:h-72 md:w-96 md:h-96 relative flex-shrink-0">
               <div className="absolute inset-0 bg-accent/15 rounded-full blur-[80px] animate-pulse-glow" />
               <div className="absolute w-3 h-3 rounded-full bg-accent/60 animate-orbit" style={{ top: '20%', left: '50%' }} />
               <div className="absolute w-2 h-2 rounded-full bg-accent-2/60 animate-orbit" style={{ top: '50%', left: '50%', animationDelay: '-3s', animationDuration: '12s' }} />
@@ -134,7 +134,7 @@ const Home = () => {
               { label: 'AI Recommendations', value: 5000, suffix: '+' },
             ].map((s, i) => (
               <div key={i} className="text-center">
-                <p className="text-3xl md:text-4xl font-black text-white"><AnimatedCounter target={s.value} suffix={s.suffix} /></p>
+                <p className="text-2xl sm:text-3xl md:text-4xl font-black text-white"><AnimatedCounter target={s.value} suffix={s.suffix} /></p>
                 <p className="text-xs text-gray-500 font-semibold mt-1 uppercase tracking-wider">{s.label}</p>
               </div>
             ))}

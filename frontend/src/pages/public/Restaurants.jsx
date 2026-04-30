@@ -45,7 +45,7 @@ const Restaurants = () => {
             <div className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-accent/10 border border-accent/20 text-accent text-sm font-semibold mb-4">
               <Sparkles size={14} /> Discover & Book
             </div>
-            <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-3 animate-text-glow">Restaurant <span class="gradient-text">Directory</span></h1>
+            <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-white mb-3 animate-text-glow">Restaurant <span class="gradient-text">Directory</span></h1>
             <p className="text-gray-500 text-lg font-medium">{restaurants.length} premium restaurants available</p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">

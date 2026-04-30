@@ -354,3 +354,19 @@ body {
   mask-composite: exclude;
   pointer-events: none;
 }
+
+/* ========== MOBILE RESPONSIVE OVERRIDES ========== */
+@media (max-width: 640px) {
+  .ambient-orb { filter: blur(60px); opacity: 0.08; }
+  .ambient-orb-1 { width: 250px; height: 250px; }
+  .ambient-orb-2 { width: 200px; height: 200px; }
+  .ambient-orb-3 { display: none; }
+
+  .glass-card { border-radius: 1rem; }
+
+  .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .hide-scrollbar::-webkit-scrollbar { display: none; }
+
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}

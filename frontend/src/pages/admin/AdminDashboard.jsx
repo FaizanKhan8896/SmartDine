@@ -143,7 +143,7 @@ const AdminDashboard = () => {
             <h1 className="text-2xl font-extrabold mb-6">All Restaurants ({restaurants.length})</h1>
             <div className="space-y-3">
               {restaurants.map(r => (
-                <div key={r._id} className="glass-card p-5 hover:translate-y-0 flex justify-between items-center">
+                <div key={r._id} className="glass-card p-5 hover:translate-y-0 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                   <div className="flex items-center gap-4">
                     <img src={r.images?.[0] || 'https://via.placeholder.com/60'} alt="" className="w-12 h-12 rounded-xl object-cover" />
                     <div>
@@ -172,7 +172,8 @@ const AdminDashboard = () => {
           <>
             <h1 className="text-2xl font-extrabold mb-6">All Users ({allUsers.length})</h1>
             <div className="glass-card overflow-hidden hover:translate-y-0">
-              <table className="w-full text-left text-sm">
+              <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm min-w-[500px]">
                 <thead>
                   <tr className="border-b border-white/8 text-gray-500">
                     <th className="p-4 font-bold">Name</th><th className="p-4 font-bold">Email</th><th className="p-4 font-bold">Role</th><th className="p-4 font-bold">Joined</th>
@@ -189,6 +190,7 @@ const AdminDashboard = () => {
                   ))}
                 </tbody>
               </table>
+              </div>
             </div>
           </>
         )}

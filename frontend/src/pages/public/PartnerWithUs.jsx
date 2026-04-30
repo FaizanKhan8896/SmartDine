@@ -32,7 +32,7 @@ const PartnerWithUs = () => {
           <div className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-accent/10 border border-accent/20 text-accent text-sm font-semibold mb-6">
             <ChefHat size={14} /> Restaurant Partners
           </div>
-          <h1 className="text-4xl md:text-6xl font-black tracking-tight mb-6">Grow Your Restaurant<br />with <span className="gradient-text">SmartDine</span></h1>
+          <h1 className="text-3xl sm:text-4xl md:text-6xl font-black tracking-tight mb-6">Grow Your Restaurant<br />with <span className="gradient-text">SmartDine</span></h1>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto mb-10">Join our network of premium dining establishments. Reach thousands of diners, manage bookings effortlessly, and leverage AI-powered analytics.</p>
           <div className="flex gap-4 justify-center flex-wrap">
             <button onClick={() => navigate('/register')} className="btn-primary px-8 py-4 text-base flex items-center gap-2"><ArrowRight size={18} /> Start Free Trial</button>

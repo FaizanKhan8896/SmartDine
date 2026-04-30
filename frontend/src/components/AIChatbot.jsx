@@ -82,7 +82,7 @@ const AIChatbot = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-            className="fixed bottom-6 right-6 z-50 w-[380px] h-[560px] bg-surface border border-white/10 rounded-3xl shadow-2xl shadow-black/40 flex flex-col overflow-hidden"
+            className="fixed bottom-0 right-0 sm:bottom-6 sm:right-6 z-50 w-full sm:w-[380px] h-[100dvh] sm:h-[560px] bg-surface border border-white/10 sm:rounded-3xl shadow-2xl shadow-black/40 flex flex-col overflow-hidden"
           >
             {/* Header */}
             <div className="bg-gradient-to-r from-accent to-accent-2 p-4 flex items-center justify-between relative overflow-hidden">

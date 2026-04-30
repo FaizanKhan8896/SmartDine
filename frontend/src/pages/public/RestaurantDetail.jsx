@@ -117,7 +117,7 @@ const RestaurantDetail = () => {
       <Navbar />
 
       {/* Hero Gallery */}
-      <div className="relative pt-20 w-full h-[55vh] min-h-[450px] overflow-hidden">
+      <div className="relative pt-20 w-full h-[40vh] sm:h-[55vh] min-h-[300px] sm:min-h-[450px] overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent z-10" />
         <img src={images[imgIdx]} alt={restaurant.name} className="w-full h-full object-cover opacity-60 scale-105" />
         {images.length > 1 && (
@@ -144,8 +144,8 @@ const RestaurantDetail = () => {
               <span className="bg-white/10 backdrop-blur-md border border-white/20 px-3 py-1 rounded-lg text-sm font-bold text-white">{restaurant.priceRange}</span>
               {restaurant.isVeg && <span className="bg-success/20 backdrop-blur-md border border-success/30 px-3 py-1 rounded-lg text-sm font-bold text-success">Veg Friendly</span>}
             </div>
-            <h1 className="text-4xl md:text-6xl font-black text-white mb-3 tracking-tight">{restaurant.name}</h1>
-            <div className="flex flex-wrap items-center gap-6 text-base font-medium text-gray-300">
+            <h1 className="text-2xl sm:text-4xl md:text-6xl font-black text-white mb-3 tracking-tight">{restaurant.name}</h1>
+            <div className="flex flex-wrap items-center gap-3 sm:gap-6 text-sm sm:text-base font-medium text-gray-300">
               <span className="flex items-center gap-2"><MapPin size={16} className="text-accent" /> {restaurant.location}</span>
               <span className="flex items-center gap-2"><Star size={16} className="fill-warning text-warning" /> {restaurant.rating} ({restaurant.numReviews} reviews)</span>
               <span className="flex items-center gap-2"><Clock size={16} className="text-accent" /> {restaurant.openTime || '11:00'} - {restaurant.closeTime || '23:00'}</span>
@@ -154,7 +154,7 @@ const RestaurantDetail = () => {
         </div>
       </div>
 
-      <main className="max-w-7xl mx-auto px-6 py-12 flex flex-col lg:flex-row gap-10 relative z-20">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 flex flex-col lg:flex-row gap-8 lg:gap-10 relative z-20">
         {/* Left */}
         <div className="w-full lg:w-2/3">
           <div className="flex gap-6 border-b border-white/8 mb-8 overflow-x-auto no-scrollbar">

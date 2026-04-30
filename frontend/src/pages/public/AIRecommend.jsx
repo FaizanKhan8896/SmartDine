@@ -66,7 +66,7 @@ const AIRecommend = () => {
           <div className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-accent/10 border border-accent/20 text-accent text-sm font-semibold mb-6">
             <Brain size={14} /> AI-Powered Discovery
           </div>
-          <h1 className="text-4xl md:text-6xl font-black tracking-tight mb-4">
+          <h1 className="text-3xl sm:text-4xl md:text-6xl font-black tracking-tight mb-4">
             Let AI Find Your<br /><span className="gradient-text">Perfect Restaurant</span>
           </h1>
           <p className="text-gray-400 text-lg max-w-xl mx-auto">Tell us your mood, budget, and preferences — our AI will curate personalized recommendations just for you.</p>
