@@ -92,6 +92,7 @@ body {
     transparent 60%
   );
   animation: cardShimmer 6s linear infinite;
+  pointer-events: none;
 }
 @keyframes cardShimmer {
   0% { transform: translate(-30%, -30%) rotate(0deg); }
