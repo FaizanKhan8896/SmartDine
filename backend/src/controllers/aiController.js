@@ -134,60 +134,101 @@ const recommend = async (req, res) => {
         const { preferences, mood, budget, cuisine, guests } = req.body;
         const restaurants = await Restaurant.find({ approvalStatus: "approved" }).lean();
 
-        let scored = restaurants.map(r => {
-            let score = r.rating * 10; // Base score from rating
+        const ai = initAI();
+        let scored = [];
+        let aiReason = "";
 
-            // Match cuisine preference
-            if (cuisine && r.cuisine.toLowerCase().includes(cuisine.toLowerCase())) score += 30;
+        if (ai) {
+            // Use REAL Gemini AI for intelligent recommendations
+            try {
+                const restaurantData = restaurants.map(r => ({
+                    id: r._id,
+                    name: r.name,
+                    cuisine: r.cuisine,
+                    location: r.location,
+                    rating: r.rating,
+                    priceRange: r.priceRange,
+                    description: r.description,
+                    tags: r.tags,
+                    isVeg: r.isVeg,
+                }));
 
-            // Match budget
-            if (budget === "low" && (r.priceRange === "$" || r.priceRange === "$$")) score += 20;
-            if (budget === "mid" && r.priceRange === "$$") score += 20;
-            if (budget === "high" && (r.priceRange === "$$$" || r.priceRange === "$$$$")) score += 20;
+                const prompt = `You are an AI restaurant recommendation engine. A user is looking for a restaurant with these preferences:
+- Mood: ${mood || "any"}
+- Budget: ${budget || "any"} (low = $-$$, mid = $$, high = $$$-$$$$)
+- Cuisine: ${cuisine || "any"}
+- Number of guests: ${guests || 2}
+- Additional preferences: ${preferences || "none"}
 
-            // Match mood
-            if (mood === "romantic" && r.priceRange === "$$$") score += 15;
-            if (mood === "casual" && (r.priceRange === "$" || r.priceRange === "$$")) score += 15;
-            if (mood === "celebration" && r.priceRange === "$$$$") score += 15;
-            if (mood === "healthy" && r.isVeg) score += 15;
+Here are the available restaurants:
+${JSON.stringify(restaurantData, null, 2)}
 
-            // Match preferences text
-            if (preferences) {
-                const prefs = preferences.toLowerCase();
-                if (r.tags?.some(t => prefs.includes(t.toLowerCase()))) score += 10;
-                if (prefs.includes(r.cuisine.toLowerCase())) score += 15;
-                if (prefs.includes("outdoor") && r.tags?.includes("Outdoor Seating")) score += 10;
-                if (prefs.includes("veg") && r.isVeg) score += 10;
+IMPORTANT: Respond ONLY with valid JSON in this exact format (no markdown, no backticks, no explanation outside JSON):
+{
+  "recommendations": [
+    { "id": "restaurant_id_here", "matchScore": 95, "reason": "Brief reason why this is a great match" }
+  ],
+  "summary": "2-3 sentence overall summary of why these picks are perfect for the user"
+}
+
+Rank the top 3 restaurants. matchScore should be 0-100 based on how well they match ALL the user's criteria. Be thoughtful about matching mood to ambiance, budget to price range, and cuisine preferences.`;
+
+                const result = await ai.generateContent(prompt);
+                let responseText = result.response.text().trim();
+                
+                // Clean up potential markdown formatting
+                responseText = responseText.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+                
+                const aiData = JSON.parse(responseText);
+                
+                if (aiData.recommendations && Array.isArray(aiData.recommendations)) {
+                    scored = aiData.recommendations.map(rec => {
+                        const restaurant = restaurants.find(r => r._id.toString() === rec.id);
+                        if (restaurant) {
+                            return { ...restaurant, matchScore: rec.matchScore, aiReason: rec.reason };
+                        }
+                        return null;
+                    }).filter(Boolean);
+                    aiReason = aiData.summary || "";
+                }
+            } catch (aiError) {
+                console.error("AI Recommend parse error:", aiError.message);
+                // Fall through to fallback below
             }
+        }
 
-            return { ...r, matchScore: score };
-        });
-
-        scored.sort((a, b) => b.matchScore - a.matchScore);
-        const topPicks = scored.slice(0, 3);
+        // Fallback: rule-based scoring if AI didn't work
+        if (scored.length === 0) {
+            scored = restaurants.map(r => {
+                let score = r.rating * 10;
+                if (cuisine && r.cuisine.toLowerCase().includes(cuisine.toLowerCase())) score += 30;
+                if (budget === "low" && (r.priceRange === "$" || r.priceRange === "$$")) score += 20;
+                if (budget === "mid" && r.priceRange === "$$") score += 20;
+                if (budget === "high" && (r.priceRange === "$$$" || r.priceRange === "$$$$")) score += 20;
+                if (mood === "romantic" && r.priceRange === "$$$") score += 15;
+                if (mood === "casual" && (r.priceRange === "$" || r.priceRange === "$$")) score += 15;
+                if (mood === "celebration" && r.priceRange === "$$$$") score += 15;
+                if (mood === "healthy" && r.isVeg) score += 15;
+                if (preferences) {
+                    const prefs = preferences.toLowerCase();
+                    if (r.tags?.some(t => prefs.includes(t.toLowerCase()))) score += 10;
+                    if (prefs.includes(r.cuisine.toLowerCase())) score += 15;
+                }
+                return { ...r, matchScore: Math.min(score, 99) };
+            });
+            scored.sort((a, b) => b.matchScore - a.matchScore);
+            scored = scored.slice(0, 3);
+            aiReason = `Based on your ${mood || "dining"} mood and ${budget || "flexible"} budget, we've found ${scored.length} great matches. ${scored[0]?.name} leads with a ${scored[0]?.rating}★ rating and ${scored[0]?.cuisine} cuisine that aligns with your taste.`;
+        }
 
         // Enrich with table counts
         const enriched = await Promise.all(
-            topPicks.map(async (r) => {
+            scored.map(async (r) => {
                 const totalTables = await Table.countDocuments({ restaurantId: r._id });
                 const availableTables = await Table.countDocuments({ restaurantId: r._id, status: "available" });
                 return { ...r, totalTables, availableTables };
             })
         );
-
-        let aiReason = "";
-        const ai = initAI();
-        if (ai) {
-            try {
-                const prompt = `Given user preferences: ${JSON.stringify({ preferences, mood, budget, cuisine, guests })}, explain in 2-3 sentences why these restaurants are great matches: ${enriched.map(r => r.name).join(", ")}. Be enthusiastic and concise.`;
-                const result = await ai.generateContent(prompt);
-                aiReason = result.response.text();
-            } catch { }
-        }
-
-        if (!aiReason) {
-            aiReason = `Based on your preferences, we've curated ${enriched.length} perfect matches. ${enriched[0]?.name} leads with a ${enriched[0]?.rating}★ rating and ${enriched[0]?.cuisine} cuisine that perfectly aligns with your taste.`;
-        }
 
         res.json({ recommendations: enriched, aiReason });
     } catch (error) {

@@ -119,10 +119,54 @@ const deleteUser = async (req, res) => {
     }
 };
 
+// @desc    Verify email exists for password reset
+// @route   POST /api/users/forgot-password
+// @access  Public
+const forgotPassword = async (req, res) => {
+    try {
+        const { email } = req.body;
+        const user = await User.findOne({ email });
+        if (!user) {
+            return res.status(404).json({ message: "No account found with this email address" });
+        }
+        // In a production app, we'd send an email with a reset link.
+        // For this demo, we verify the email exists and allow direct reset.
+        res.json({ message: "Email verified. You can now set a new password.", userId: user._id });
+    } catch (error) {
+        res.status(500).json({ message: "Server error" });
+    }
+};
+
+// @desc    Reset password
+// @route   PUT /api/users/reset-password
+// @access  Public
+const resetPassword = async (req, res) => {
+    try {
+        const { userId, newPassword } = req.body;
+        if (!userId || !newPassword) {
+            return res.status(400).json({ message: "User ID and new password are required" });
+        }
+        if (newPassword.length < 6) {
+            return res.status(400).json({ message: "Password must be at least 6 characters" });
+        }
+        const user = await User.findById(userId);
+        if (!user) {
+            return res.status(404).json({ message: "User not found" });
+        }
+        user.password = newPassword;
+        await user.save();
+        res.json({ message: "Password reset successfully. You can now login with your new password." });
+    } catch (error) {
+        res.status(500).json({ message: "Server error" });
+    }
+};
+
 module.exports = {
     authUser,
     registerUser,
     getUserProfile,
     getAllUsers,
     deleteUser,
+    forgotPassword,
+    resetPassword,
 };

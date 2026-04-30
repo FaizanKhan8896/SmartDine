@@ -117,12 +117,17 @@ const AIRecommend = () => {
             <motion.div key="step2" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
               <h2 className="text-2xl font-extrabold mb-2 text-center">Set your budget</h2>
               <p className="text-gray-500 text-center mb-8">How much are you looking to spend?</p>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
                 {budgets.map(b => (
                   <button key={b.id} onClick={() => setPreferences({ ...preferences, budget: b.id })}
-                    className={`glass-card p-6 text-center hover:translate-y-0 transition-all ${
-                      preferences.budget === b.id ? 'border-accent bg-accent/10' : 'border-white/5'
+                    className={`glass-card p-6 text-center hover:translate-y-0 transition-all relative ${
+                      preferences.budget === b.id ? 'border-accent bg-accent/10 ring-2 ring-accent/40 shadow-lg shadow-accent/10' : 'border-white/5 hover:border-white/20'
                     }`}>
+                    {preferences.budget === b.id && (
+                      <div className="absolute top-3 right-3 w-6 h-6 bg-accent rounded-full flex items-center justify-center">
+                        <span className="text-white text-xs font-bold">✓</span>
+                      </div>
+                    )}
                     <p className="text-3xl font-black gradient-text mb-2">{b.icon}</p>
                     <p className="font-bold text-white">{b.label}</p>
                     <p className="text-xs text-gray-500 mt-1">{b.desc}</p>
@@ -146,7 +151,10 @@ const AIRecommend = () => {
 
               <div className="flex justify-between">
                 <button onClick={() => setStep(1)} className="btn-outline px-6 py-3">Back</button>
-                <button onClick={() => setStep(3)} className="btn-primary px-6 py-3 flex items-center gap-2">Next <ArrowRight size={16} /></button>
+                <button onClick={() => setStep(3)} disabled={!preferences.budget}
+                  className={`btn-primary px-6 py-3 flex items-center gap-2 ${!preferences.budget ? 'opacity-40 cursor-not-allowed' : ''}`}>
+                  Next <ArrowRight size={16} />
+                </button>
               </div>
             </motion.div>
           )}
