@@ -4,14 +4,21 @@ const Booking = require("../models/Booking");
 const Table = require("../models/Table");
 
 let genAI = null;
-let model = null;
+
+// Model fallback chain - if one model's quota is exhausted, try the next
+const MODEL_CHAIN = ["gemini-2.0-flash-lite", "gemini-2.0-flash", "gemini-1.5-flash"];
 
 const initAI = () => {
     if (!genAI && process.env.GEMINI_API_KEY) {
         genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-        model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
     }
-    return model;
+    return genAI;
+};
+
+const getModel = (modelName) => {
+    const ai = initAI();
+    if (!ai) return null;
+    return ai.getGenerativeModel({ model: modelName });
 };
 
 // @desc    AI Chat endpoint — Real Gemini AI
@@ -66,22 +73,39 @@ ${restaurants.map(r => `- **${r.name}**: ${r.cuisine} cuisine at ${r.location}. 
             parts: [{ text: h.content }],
         }));
 
-        const chatSession = ai.startChat({
-            history: [
-                { role: "user", parts: [{ text: systemPrompt }] },
-                { role: "model", parts: [{ text: "Understood! I'm SmartDine AI, powered by Google Gemini. I'm ready to help with anything — from finding the perfect restaurant to answering any question. I'll be natural, intelligent, and genuinely helpful. Let's chat! 🍽️" }] },
-                ...chatHistory,
-            ],
-        });
+        // Try each model in the chain until one works
+        let lastError = null;
+        for (const modelName of MODEL_CHAIN) {
+            try {
+                console.log(`Trying model: ${modelName}`);
+                const model = getModel(modelName);
+                const chatSession = model.startChat({
+                    history: [
+                        { role: "user", parts: [{ text: systemPrompt }] },
+                        { role: "model", parts: [{ text: "Understood! I'm SmartDine AI, powered by Google Gemini. I'm ready to help with anything — from finding the perfect restaurant to answering any question. Let's chat! 🍽️" }] },
+                        ...chatHistory,
+                    ],
+                });
+                const result = await chatSession.sendMessage(message);
+                console.log(`Success with model: ${modelName}`);
+                return res.json({ reply: result.response.text(), model: modelName });
+            } catch (err) {
+                console.error(`Model ${modelName} failed:`, err.message);
+                lastError = err;
+                // If it's a quota error (429), try the next model
+                if (err.message && err.message.includes("429")) continue;
+                // For other errors, break
+                break;
+            }
+        }
 
-        const result = await chatSession.sendMessage(message);
-        return res.json({ reply: result.response.text(), model: "gemini" });
+        // All models failed
+        throw lastError || new Error("All AI models exhausted");
 
     } catch (error) {
         console.error("AI Chat Error:", error.message);
-        console.error("AI Chat Full Error:", JSON.stringify(error, Object.getOwnPropertyNames(error)));
         res.json({
-            reply: `I encountered an error processing your request. This might be a temporary issue with the AI service. Please try again in a moment! 🔄\n\n_Debug: ${error.message}_`,
+            reply: `I'm temporarily experiencing high demand. The AI will be back shortly — please try again in a minute! 🔄`,
             model: "error"
         });
     }
@@ -100,8 +124,10 @@ const recommend = async (req, res) => {
         let aiReason = "";
 
         if (ai) {
-            // Use REAL Gemini AI for intelligent recommendations
-            try {
+            // Use REAL Gemini AI for intelligent recommendations — try each model
+            for (const modelName of MODEL_CHAIN) {
+                try {
+                const model = getModel(modelName);
                 const restaurantData = restaurants.map(r => ({
                     id: r._id,
                     name: r.name,
@@ -134,7 +160,7 @@ IMPORTANT: Respond ONLY with valid JSON in this exact format (no markdown, no ba
 
 Rank the top 3 restaurants. matchScore should be 0-100 based on how well they match ALL the user's criteria. Be thoughtful about matching mood to ambiance, budget to price range, and cuisine preferences.`;
 
-                const result = await ai.generateContent(prompt);
+                const result = await model.generateContent(prompt);
                 let responseText = result.response.text().trim();
                 
                 // Clean up potential markdown formatting
@@ -152,9 +178,12 @@ Rank the top 3 restaurants. matchScore should be 0-100 based on how well they ma
                     }).filter(Boolean);
                     aiReason = aiData.summary || "";
                 }
+                if (scored.length > 0) break; // Success, stop trying models
             } catch (aiError) {
-                console.error("AI Recommend parse error:", aiError.message);
-                // Fall through to fallback below
+                console.error(`AI Recommend model ${modelName} failed:`, aiError.message);
+                if (aiError.message && aiError.message.includes("429")) continue;
+                break;
+            }
             }
         }
 
@@ -207,10 +236,18 @@ const analyzeSentiment = async (req, res) => {
 
         const ai = initAI();
         if (ai) {
-            const result = await ai.generateContent(`Classify the sentiment of this restaurant review as exactly one word: "positive", "neutral", or "negative". Review: "${text}"`);
-            const sentiment = result.response.text().trim().toLowerCase();
-            const valid = ["positive", "neutral", "negative"].includes(sentiment) ? sentiment : "neutral";
-            return res.json({ sentiment: valid });
+            for (const modelName of MODEL_CHAIN) {
+                try {
+                    const model = getModel(modelName);
+                    const result = await model.generateContent(`Classify the sentiment of this restaurant review as exactly one word: "positive", "neutral", or "negative". Review: "${text}"`);
+                    const sentiment = result.response.text().trim().toLowerCase();
+                    const valid = ["positive", "neutral", "negative"].includes(sentiment) ? sentiment : "neutral";
+                    return res.json({ sentiment: valid });
+                } catch (err) {
+                    if (err.message && err.message.includes("429")) continue;
+                    break;
+                }
+            }
         }
 
         // Fallback: simple keyword analysis
