@@ -18,8 +18,12 @@ const Login = () => {
     setLoading(true); setError('');
     try {
       const data = await login(email, password);
-      if (data.role === 'admin') navigate('/admin');
-      else if (data.role === 'restaurant') navigate('/restaurant-dashboard');
+      if (data.role === 'admin') {
+        // Admin should not login from the public portal
+        localStorage.removeItem('userInfo');
+        useStore.setState({ user: null });
+        setError('Admin access is restricted. Please use the admin portal.');
+      } else if (data.role === 'restaurant') navigate('/restaurant-dashboard');
       else navigate('/');
     } catch (err) { setError(err.message || 'Invalid email or password'); }
     setLoading(false);
@@ -86,7 +90,7 @@ const Login = () => {
         </div>
 
         <div className="mt-6 p-3 bg-surface-2/50 rounded-xl border border-white/5">
-          <p className="text-[10px] text-gray-600 text-center font-medium">Demo: admin@smartdine.com / admin123 • user@smartdine.com / password123</p>
+          <p className="text-[10px] text-gray-600 text-center font-medium">Demo: user@smartdine.com / password123 • owner@smartdine.com / password123</p>
         </div>
       </motion.div>
     </div>

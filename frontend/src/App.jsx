@@ -12,6 +12,7 @@ const Register = lazy(() => import('./pages/public/Register'));
 const PartnerWithUs = lazy(() => import('./pages/public/PartnerWithUs'));
 const AIRecommend = lazy(() => import('./pages/public/AIRecommend'));
 const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
+const AdminLogin = lazy(() => import('./pages/admin/AdminLogin'));
 const RestaurantDashboard = lazy(() => import('./pages/restaurant/RestaurantDashboard'));
 const UserDashboard = lazy(() => import('./pages/user/UserDashboard'));
 
@@ -33,6 +34,7 @@ function App() {
           <Route path="/register" element={<Register />} />
           <Route path="/partner" element={<PartnerWithUs />} />
           <Route path="/ai-recommend" element={<AIRecommend />} />
+          <Route path="/admin-login" element={<AdminLogin />} />
           <Route path="/admin/*" element={<AdminDashboard />} />
           <Route path="/restaurant-dashboard/*" element={<RestaurantDashboard />} />
           <Route path="/my-bookings" element={<UserDashboard />} />
