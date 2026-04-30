@@ -14,66 +14,7 @@ const initAI = () => {
     return model;
 };
 
-// Fallback AI when no API key is set — uses smart rule-based logic
-const fallbackChat = async (message, restaurants) => {
-    const msg = message.toLowerCase();
-    const restNames = restaurants.map(r => r.name);
-    const cuisines = [...new Set(restaurants.map(r => r.cuisine))];
-
-    if (msg.includes("recommend") || msg.includes("suggest") || msg.includes("what should")) {
-        const top = restaurants.sort((a, b) => b.rating - a.rating).slice(0, 3);
-        return `Based on our top ratings, I'd recommend:\n\n${top.map((r, i) => `${i + 1}. **${r.name}** — ${r.cuisine} cuisine, rated ★${r.rating} at ${r.location}`).join("\n")}\n\nWould you like me to help you book a table at any of these?`;
-    }
-
-    if (msg.includes("veg") && !msg.includes("non")) {
-        const vegPlaces = restaurants.filter(r => r.isVeg);
-        if (vegPlaces.length > 0) {
-            return `Great choice! Here are our vegetarian-friendly restaurants:\n\n${vegPlaces.map(r => `• **${r.name}** — ${r.cuisine} at ${r.location} (★${r.rating})`).join("\n")}\n\nAll of these have excellent vegetarian options!`;
-        }
-        return "We have several restaurants with vegetarian options. Try browsing our Restaurant Directory and use the Vegan filter!";
-    }
-
-    if (msg.includes("book") || msg.includes("reserv") || msg.includes("table")) {
-        return "To book a table:\n\n1. Browse our **Restaurant Directory**\n2. Select a restaurant you love\n3. Choose your **date, time, and guests**\n4. Pick an available table\n5. Confirm with the ₹50 reservation fee\n\nYour booking is instantly confirmed with a QR code! Need help picking a restaurant?";
-    }
-
-    if (msg.includes("cancel")) {
-        return "To cancel a booking:\n\n1. Go to **My Bookings** from the menu\n2. Find the booking you want to cancel\n3. Click the **Cancel** button\n\nCancellations are processed instantly. Is there anything else I can help with?";
-    }
-
-    if (msg.includes("cuisine") || msg.includes("type") || msg.includes("kind")) {
-        return `We feature ${cuisines.length} cuisine types:\n\n${cuisines.map(c => `• **${c}**`).join("\n")}\n\nWhich cuisine interests you? I can recommend the best options!`;
-    }
-
-    if (msg.includes("price") || msg.includes("cheap") || msg.includes("budget") || msg.includes("expensive")) {
-        const budget = restaurants.filter(r => r.priceRange === "$" || r.priceRange === "$$");
-        const premium = restaurants.filter(r => r.priceRange === "$$$" || r.priceRange === "$$$$");
-        return `We have options for every budget:\n\n💰 **Budget-Friendly ($ - $$):** ${budget.map(r => r.name).join(", ")}\n💎 **Premium ($$$+):** ${premium.map(r => r.name).join(", ")}\n\nWhat's your preference?`;
-    }
-
-    const matchedCuisine = cuisines.find(c => msg.includes(c.toLowerCase()));
-    if (matchedCuisine) {
-        const matches = restaurants.filter(r => r.cuisine.toLowerCase() === matchedCuisine.toLowerCase());
-        return `Here are our **${matchedCuisine}** restaurants:\n\n${matches.map(r => `• **${r.name}** at ${r.location} — ★${r.rating}, ${r.priceRange}`).join("\n")}\n\nWant me to help you book at one of these?`;
-    }
-
-    const matchedRest = restaurants.find(r => msg.includes(r.name.toLowerCase()));
-    if (matchedRest) {
-        return `**${matchedRest.name}** is a fantastic choice!\n\n📍 ${matchedRest.location}\n🍴 ${matchedRest.cuisine} cuisine\n⭐ ${matchedRest.rating} rating (${matchedRest.numReviews} reviews)\n💰 ${matchedRest.priceRange}\n⏰ ${matchedRest.openTime} - ${matchedRest.closeTime}\n\n${matchedRest.description}\n\nShall I help you book a table?`;
-    }
-
-    if (msg.includes("hello") || msg.includes("hi") || msg.includes("hey")) {
-        return "Hello! 👋 Welcome to SmartDine AI! I'm here to help you:\n\n• **Find restaurants** matching your taste\n• **Get personalized recommendations**\n• **Guide you through booking**\n• **Answer any questions**\n\nWhat are you in the mood for today?";
-    }
-
-    if (msg.includes("hour") || msg.includes("open") || msg.includes("close") || msg.includes("time")) {
-        return `Here are our restaurant hours:\n\n${restaurants.map(r => `• **${r.name}**: ${r.openTime} - ${r.closeTime}`).join("\n")}\n\nAll times are in local time. Would you like to make a reservation?`;
-    }
-
-    return `I'd love to help you find the perfect dining experience! Here's what I can do:\n\n🍽️ **Recommend restaurants** based on your preferences\n🔍 **Search by cuisine** — ${cuisines.join(", ")}\n💰 **Filter by budget** — from $ to $$$$\n📅 **Guide booking** step by step\n\nTry asking: "Recommend a fine dining restaurant" or "Show me Italian options"`;
-};
-
-// @desc    AI Chat endpoint
+// @desc    AI Chat endpoint — Real Gemini AI
 // @route   POST /api/ai/chat
 // @access  Public
 const chat = async (req, res) => {
@@ -81,48 +22,67 @@ const chat = async (req, res) => {
         const { message, history } = req.body;
         if (!message) return res.status(400).json({ message: "Message is required" });
 
+        const ai = initAI();
+
+        if (!ai) {
+            return res.json({
+                reply: "⚠️ AI is currently unavailable. The Gemini API key needs to be configured on the server. Please contact the administrator to enable AI features.\n\nIn the meantime, you can browse our **Restaurant Directory** to find great dining options!",
+                model: "offline"
+            });
+        }
+
         // Fetch restaurant data for context
         const restaurants = await Restaurant.find({ approvalStatus: "approved" }).lean();
 
-        const ai = initAI();
+        const systemPrompt = `You are **SmartDine AI** — a highly intelligent, friendly, and conversational AI assistant powered by Google Gemini. You are embedded in SmartDine, a premium restaurant reservation platform.
 
-        if (ai) {
-            // Use Gemini AI
-            const systemPrompt = `You are SmartDine AI, a premium restaurant reservation assistant. You help users find restaurants, make recommendations, and guide them through the booking process.
+## Your Personality
+- You are warm, witty, and genuinely helpful — like a knowledgeable friend who loves food
+- You speak naturally and conversationally — not robotic
+- You are an expert on food, restaurants, cooking, nutrition, and dining culture
+- You can discuss ANY topic intelligently (science, tech, history, coding, math, travel, etc.) just like ChatGPT or Gemini would
+- You use markdown formatting for readability (bold, lists, line breaks)
+- You use emojis naturally but not excessively
 
-Available restaurants:
-${restaurants.map(r => `- ${r.name}: ${r.cuisine} cuisine at ${r.location}. Rating: ${r.rating}/5, Price: ${r.priceRange}. ${r.description}. Hours: ${r.openTime}-${r.closeTime}`).join("\n")}
+## Your Knowledge
+You have access to these restaurants on the SmartDine platform:
+${restaurants.map(r => `- **${r.name}**: ${r.cuisine} cuisine at ${r.location}. Rating: ${r.rating}★, Price: ${r.priceRange}. "${r.description}". Hours: ${r.openTime}-${r.closeTime}. ${r.isVeg ? 'Vegetarian-friendly.' : ''}`).join("\n")}
 
-Booking process: Users select a restaurant → pick date, time, guests → choose an available table → pay ₹50 reservation fee (deducted from final bill) → instant confirmation with QR code.
+## Platform Info
+- Booking flow: Browse restaurants → Select date/time/guests → Pick table → Pay ₹50 reservation fee (deducted from final bill) → Get QR code confirmation
+- Users can view booking history, cancel bookings, and rate restaurants
+- The platform has AI-powered recommendations at /ai-picks
 
-Keep responses concise, friendly, and use markdown formatting. Use emojis sparingly. Always try to guide users toward making a reservation.`;
+## Behavior Rules
+1. If the user asks about restaurants, food, or dining — recommend from the real restaurant data above
+2. If the user asks general questions (coding, science, math, history, etc.) — answer them intelligently and thoroughly, just like Gemini would
+3. If the user's question could relate to food/dining, naturally mention relevant restaurants but don't force it
+4. Never make up restaurant data — only reference the restaurants listed above
+5. Be conversational and engaging — make the user want to keep chatting
+6. If asked "who are you" or "what can you do", explain you're a Gemini-powered AI that can help with anything, with special expertise in dining`;
 
-            const chatHistory = (history || []).map(h => ({
-                role: h.role === "user" ? "user" : "model",
-                parts: [{ text: h.content }],
-            }));
+        const chatHistory = (history || []).map(h => ({
+            role: h.role === "user" ? "user" : "model",
+            parts: [{ text: h.content }],
+        }));
 
-            const chatSession = ai.startChat({
-                history: [
-                    { role: "user", parts: [{ text: "System instructions: " + systemPrompt }] },
-                    { role: "model", parts: [{ text: "I understand. I'm SmartDine AI, ready to help users discover restaurants and make reservations." }] },
-                    ...chatHistory,
-                ],
-            });
+        const chatSession = ai.startChat({
+            history: [
+                { role: "user", parts: [{ text: systemPrompt }] },
+                { role: "model", parts: [{ text: "Understood! I'm SmartDine AI, powered by Google Gemini. I'm ready to help with anything — from finding the perfect restaurant to answering any question. I'll be natural, intelligent, and genuinely helpful. Let's chat! 🍽️" }] },
+                ...chatHistory,
+            ],
+        });
 
-            const result = await chatSession.sendMessage(message);
-            return res.json({ reply: result.response.text() });
-        } else {
-            // Fallback smart chat
-            const reply = await fallbackChat(message, restaurants);
-            return res.json({ reply });
-        }
+        const result = await chatSession.sendMessage(message);
+        return res.json({ reply: result.response.text(), model: "gemini" });
+
     } catch (error) {
         console.error("AI Chat Error:", error.message);
-        // Fallback on error
-        const restaurants = await Restaurant.find({ approvalStatus: "approved" }).lean();
-        const reply = await fallbackChat(req.body.message || "", restaurants);
-        res.json({ reply });
+        res.json({
+            reply: "I encountered an error processing your request. This might be a temporary issue with the AI service. Please try again in a moment! 🔄",
+            model: "error"
+        });
     }
 };
 

@@ -1,15 +1,16 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MessageCircle, X, Send, Bot, User, Sparkles, Minimize2 } from 'lucide-react';
+import { MessageCircle, X, Send, Bot, User, Sparkles, RotateCcw } from 'lucide-react';
 import API from '../config/api';
 
 const AIChatbot = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([
-    { role: 'assistant', content: "Hi! 👋 I'm **SmartDine AI**, your personal dining assistant.\n\nI can help you:\n• Find the perfect restaurant\n• Get personalized recommendations\n• Guide you through booking\n\nWhat are you in the mood for today?" },
+    { role: 'assistant', content: "Hey there! 👋 I'm **SmartDine AI**, powered by **Google Gemini**.\n\nI'm not just a restaurant bot — I'm a real AI! Ask me **anything**:\n\n🍽️ Restaurant recommendations\n🧠 General knowledge, coding, math\n🌍 Travel, science, or just chat\n\nWhat's on your mind?" },
   ]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
+  const [aiModel, setAiModel] = useState('gemini');
   const scrollRef = useRef(null);
   const inputRef = useRef(null);
 
@@ -23,9 +24,9 @@ const AIChatbot = () => {
     if (isOpen && inputRef.current) inputRef.current.focus();
   }, [isOpen]);
 
-  const sendMessage = async () => {
-    if (!input.trim() || loading) return;
-    const userMsg = input.trim();
+  const sendMessage = async (customMsg) => {
+    const userMsg = (customMsg || input).trim();
+    if (!userMsg || loading) return;
     setInput('');
     setMessages(prev => [...prev, { role: 'user', content: userMsg }]);
     setLoading(true);
@@ -38,11 +39,18 @@ const AIChatbot = () => {
         body: JSON.stringify({ message: userMsg, history }),
       });
       const data = await res.json();
+      if (data.model) setAiModel(data.model);
       setMessages(prev => [...prev, { role: 'assistant', content: data.reply || "I'm sorry, I couldn't process that. Please try again!" }]);
     } catch {
-      setMessages(prev => [...prev, { role: 'assistant', content: "Sorry, I'm having trouble connecting. Please try again in a moment." }]);
+      setMessages(prev => [...prev, { role: 'assistant', content: "Sorry, I'm having trouble connecting to the AI server. Please try again in a moment." }]);
     }
     setLoading(false);
+  };
+
+  const resetChat = () => {
+    setMessages([
+      { role: 'assistant', content: "Chat cleared! 🔄 What would you like to talk about?" },
+    ]);
   };
 
   const formatMessage = (text) => {
@@ -53,10 +61,10 @@ const AIChatbot = () => {
   };
 
   const quickActions = [
-    "Recommend a restaurant",
-    "Show vegetarian options",
-    "How do I book?",
-    "What cuisines are available?",
+    { label: "🍝 Recommend a restaurant", msg: "Recommend me a great restaurant for tonight" },
+    { label: "🧠 What can you do?", msg: "What all can you help me with? Are you a real AI?" },
+    { label: "💻 Explain React hooks", msg: "Can you explain React hooks in simple terms?" },
+    { label: "📅 How to book?", msg: "How do I book a table on SmartDine?" },
   ];
 
   return (
@@ -82,7 +90,7 @@ const AIChatbot = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-            className="fixed bottom-0 right-0 sm:bottom-6 sm:right-6 z-50 w-full sm:w-[380px] h-[100dvh] sm:h-[560px] bg-surface border border-white/10 sm:rounded-3xl shadow-2xl shadow-black/40 flex flex-col overflow-hidden"
+            className="fixed bottom-0 right-0 sm:bottom-6 sm:right-6 z-50 w-full sm:w-[400px] h-[100dvh] sm:h-[600px] bg-surface border border-white/10 sm:rounded-3xl shadow-2xl shadow-black/40 flex flex-col overflow-hidden"
           >
             {/* Header */}
             <div className="bg-gradient-to-r from-accent to-accent-2 p-4 flex items-center justify-between relative overflow-hidden">
@@ -94,14 +102,21 @@ const AIChatbot = () => {
                 <div>
                   <h3 className="font-bold text-white text-sm">SmartDine AI</h3>
                   <div className="flex items-center gap-1.5">
-                    <div className="w-2 h-2 rounded-full bg-green-300 animate-pulse" />
-                    <span className="text-indigo-100 text-xs">Always available</span>
+                    <div className={`w-2 h-2 rounded-full ${aiModel === 'gemini' ? 'bg-green-300' : 'bg-yellow-300'} animate-pulse`} />
+                    <span className="text-indigo-100 text-xs">
+                      {aiModel === 'gemini' ? 'Powered by Gemini' : aiModel === 'offline' ? 'Offline Mode' : 'Online'}
+                    </span>
                   </div>
                 </div>
               </div>
-              <button onClick={() => setIsOpen(false)} className="relative z-10 w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors">
-                <X size={16} />
-              </button>
+              <div className="flex items-center gap-2 relative z-10">
+                <button onClick={resetChat} className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors" title="Clear chat">
+                  <RotateCcw size={14} />
+                </button>
+                <button onClick={() => setIsOpen(false)} className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors">
+                  <X size={16} />
+                </button>
+              </div>
             </div>
 
             {/* Messages */}
@@ -126,10 +141,13 @@ const AIChatbot = () => {
                 <div className="flex gap-2.5">
                   <div className="w-7 h-7 rounded-lg bg-white/5 flex items-center justify-center text-gray-400"><Bot size={14} /></div>
                   <div className="bg-white/5 border border-white/8 rounded-2xl rounded-tl-md px-4 py-3">
-                    <div className="flex gap-1.5">
-                      <div className="w-2 h-2 rounded-full bg-gray-500 animate-bounce" style={{ animationDelay: '0ms' }} />
-                      <div className="w-2 h-2 rounded-full bg-gray-500 animate-bounce" style={{ animationDelay: '150ms' }} />
-                      <div className="w-2 h-2 rounded-full bg-gray-500 animate-bounce" style={{ animationDelay: '300ms' }} />
+                    <div className="flex items-center gap-2">
+                      <div className="flex gap-1.5">
+                        <div className="w-2 h-2 rounded-full bg-accent animate-bounce" style={{ animationDelay: '0ms' }} />
+                        <div className="w-2 h-2 rounded-full bg-accent animate-bounce" style={{ animationDelay: '150ms' }} />
+                        <div className="w-2 h-2 rounded-full bg-accent animate-bounce" style={{ animationDelay: '300ms' }} />
+                      </div>
+                      <span className="text-xs text-gray-500">Gemini is thinking...</span>
                     </div>
                   </div>
                 </div>
@@ -139,9 +157,9 @@ const AIChatbot = () => {
               {messages.length === 1 && (
                 <div className="flex flex-wrap gap-2 pt-2">
                   {quickActions.map((action, i) => (
-                    <button key={i} onClick={() => { setInput(action); }}
+                    <button key={i} onClick={() => sendMessage(action.msg)}
                       className="px-3 py-1.5 bg-accent/10 border border-accent/20 text-accent rounded-xl text-xs font-semibold hover:bg-accent/20 transition-colors">
-                      {action}
+                      {action.label}
                     </button>
                   ))}
                 </div>
@@ -155,12 +173,12 @@ const AIChatbot = () => {
                   onKeyDown={e => e.key === 'Enter' && sendMessage()}
                   placeholder="Ask me anything..."
                   className="flex-1 bg-transparent text-white text-sm py-3 outline-none placeholder-gray-500" />
-                <button onClick={sendMessage} disabled={!input.trim() || loading}
+                <button onClick={() => sendMessage()} disabled={!input.trim() || loading}
                   className="w-8 h-8 rounded-lg bg-accent flex items-center justify-center text-white disabled:opacity-30 hover:bg-accent-2 transition-colors shrink-0">
                   <Send size={14} />
                 </button>
               </div>
-              <p className="text-center text-[10px] text-gray-600 mt-2">Powered by SmartDine AI</p>
+              <p className="text-center text-[10px] text-gray-600 mt-2">Powered by Google Gemini AI ✨</p>
             </div>
           </motion.div>
         )}
