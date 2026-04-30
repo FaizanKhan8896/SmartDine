@@ -1,0 +1,310 @@
+FORMATTING SPECIFICATIONS (To be maintained by students):
+Font: Times New Roman
+Font Sizes:
+Chapter Titles: 16 pt, Bold, Underlined
+Sub-headings: 14 pt, Bold
+Content: 12 pt
+Paragraph: Justified, 1.5 line spacing
+Margins: Top/Bottom/Right = 1", Left = 1.5"
+Page Numbers: Bottom-right corner (Roman for prelims, Arabic from Chapter 1)
+ 
+     Chapter	Recommended Minimum Pages	Details
+1. Introduction	6–10 pages	Background, problem definition, objectives, feasibility study
+2. Literature Review	8–12 pages	Review of previous work, research gaps, theoretical background
+3. Proposed Methodology	10–15 pages	System design, architecture, flowcharts, ER diagrams, technical approach
+4. Implementation & Results	10–15 pages	Module explanation, coding screenshots, test results, performance analysis
+5. Conclusion	2–3 pages	Key outcomes and project summary
+6. Future Scope	1–2 pages	Possible enhancements, next steps
+
+ 
+A PROJECT REPORT
+ON
+SMARTDINE: SMART TABLE RESERVATION SYSTEM
+Submitted in Partial Fulfillment of the Requirements for the Award of
+BACHELOR OF TECHNOLOGY
+In
+COMPUTER SCIENCE & ENGINEERING (2026)
+By
+[ Mohd Faiz ] (2205051530080)
+[Mohd Fareed ] (2205051530081)
+[Danish Iqbal] (2205051530048)
+[Mohd Alkaif] (2205051530078)
+Under the Guidance of [Abhimanyu Mishra]
+ 
+ALLENHOUSE INSTITUTE OF TECHNOLOGY, KANPUR
+Affiliated to
+Dr. A.P.J. ABDUL KALAM TECHNICAL UNIVERSITY, LUCKNOW (U.P.)
+CERTIFICATE
+
+Certified that the project entitled “SMARTDINE: SMART TABLE RESERVATION SYSTEM” submitted by [MOHD FAIZ] [2205051530080], [MOHD FAREED] [2205051530081], [MOHD ALKAIF] [2205051530078] and [DANISH IQBAL] [2205051530048] in partial fulfillment of the requirements for the award of the degree of Bachelor of Technology (Computer Science & Engineering) of Dr. A.P.J. Abdul Kalam Technical University (Uttar Pradesh, Lucknow), is a record of their own work carried out under our supervision and guidance. The project report embodies results of original work and studies carried out by students and the contents do not form the basis for the award of any other degree to the candidate or to anybody else, as per the declaration given by the students.
+
+            <Signature>                                                                           <Signature>
+<Mr. Abhimanyu Mishra>				       Prof. (Dr.) Sudhir Kumar Singh
+          Project Guide							HOD-CSE
+
+ 
+DECLARATION
+
+We hereby declare that the project entitled “SMARTDINE: SMART TABLE RESERVATION SYSTEM” submitted by us in partial fulfillment of the requirements for the award of the degree of Bachelor of Technology (Computer Science & Engineering) of Dr. A.P.J. Abdul Kalam Technical University (Uttar Pradesh, Lucknow), is a record of our own work carried under the supervision and guidance of [MR. ABHIMANYU MISHRA].
+To the best of our knowledge, this project has not been submitted to Dr. A.P.J. Abdul Kalam Technical University or any other university or institute for the award of any degree.
+
+<Signature>
+[ Mohd Faiz ] (2205051530080)
+
+<Signature>
+[ Mohd Fareed ] (2205051530081)
+
+<Signature>
+[ Danish Iqbal ] (2205051530048)
+
+<Signature>
+[ Mohd Alkaif ] (2205051530078)
+ 
+ACKNOWLEDGEMENT
+
+We would like to express our deepest appreciation to all those who provided us the possibility to complete this project. A special gratitude we give to our project guide, [MR. ABHIMANYU MISHRA], whose contribution in stimulating suggestions and encouragement helped us to coordinate our project, especially in writing this report.
+
+We would also like to acknowledge with much appreciation the crucial role of the faculty and the department, who gave permission to use all required resources and equipment and gave access to the necessary data.
+Finally, we express our sincere thanks to our family and friends for their constant support and encouragement. 
+ABSTRACT
+
+The dining industry is experiencing a rapid digital transformation, yet many restaurants still struggle with inefficient table management, long customer wait times, and manual reservation processes. To address these challenges, this project proposes "SmartDine," a comprehensive Smart Table Reservation System developed using the MERN stack (MongoDB, Express.js, React.js, and Node.js). 
+
+SmartDine is a web-based platform designed to provide a centralized, real-time solution for restaurant reservations. It bridges the gap between diners and restaurant management by offering a seamless booking experience. The platform supports role-based access control, catering to three primary user types: Customers (Citizens), Restaurant Partners, and Platform Administrators. 
+
+The system incorporates advanced features such as real-time table availability synchronization using WebSockets (Socket.io), secure online reservation fee payments via Razorpay integration, and a highly aesthetic glassmorphism UI built with modern CSS and Tailwind. Furthermore, the platform integrates Google Gemini AI to serve as an intelligent chatbot and recommendation engine, offering personalized dining suggestions based on user mood, budget, and preferences.
+
+By replacing traditional, fragmented booking methods with a unified digital ecosystem, SmartDine enhances operational transparency, prevents overbooking, and drastically improves the customer experience. The implementation of this system provides restaurants with robust tools to optimize table turnover and offers users a premium, hassle-free way to discover and reserve dining experiences.
+ 
+TABLE OF CONTENTS
+	
+Content	Page No.
+CHAPTER 1: INTRODUCTION	
+1.1 Background	
+1.2 Need for the System	
+1.3 Problem Definition	
+1.4 Objective of the Project	
+1.5 Feasibility Study (Technical, Operational, Economic)	
+CHAPTER 2: LITERATURE REVIEW	
+2.1 Existing Systems	
+2.2 Limitations of Existing Systems	
+2.3 Related Research Work	
+2.4 Summary of Literature	
+CHAPTER 3: PROPOSED METHODOLOGY	
+3.1 Problem Formulation	
+3.2 System Architecture	
+3.3 Flow Diagram	
+3.4 ER Diagram	
+3.5 Technologies Used	
+3.6 Software/Hardware Requirements	
+CHAPTER 4: IMPLEMENTATION & RESULT ANALYSIS	
+4.1 Module-wise Description	
+4.2 Coding Snippets (Detailed in Appendix)	
+4.3 Testing Strategy	
+4.4 Input/Output Screenshots	
+4.5 Comparison with Existing Solutions	
+4.6 Inference from Results	
+CHAPTER 5: CONCLUSION	
+5.1 Summary of Work	
+5.2 Achievements	
+CHAPTER 6: FUTURE SCOPE	
+6.1 Limitations	
+6.2 Recommendations for Enhancement	
+REFERENCES	
+APPENDICES	
+
+ 
+LIST OF FIGURE
+	
+Figure No.	Description	Page No.
+Figure 3.2.1	System Architecture Diagram	
+Figure 3.3.1	Flowchart of Lifecycle of System 	
+Figure 3.3.2 	Data Flow Diagram Level-0	
+Figure 3.3.3	Data Flow Diagram Level-1	
+Figure 3.4.1	Entity Relationship (ER) Diagram of System	
+ 
+LIST OF TABLES
+
+Table No.	Description	Page No.
+Table 3.5.1	Technologies Used	
+Table 3.6.1	Software Requirements	
+Table 3.6.2	Hardware Requirements	
+Table 4.5.1	Comparison with Existing Solutions	
+ 
+LIST OF ABBREVIATIONS AND SYMBOLS USED
+
+Abbreviation	Full Form
+DFD	Data Flow Diagram
+ERD	Entity Relationship Diagram
+DB	Database
+GUI	Graphical User Interface
+RBAC	Role based Access Control
+API	Application Programming Interface
+JWT	JSON Web Token
+JSON	Javascript Object Notation
+AI	Artificial Intelligence
+MERN	MongoDB, Express.js, React.js, Node.js
+
+CHAPTER 1: INTRODUCTION
+
+1.1 Background
+The hospitality and dining industry has always been a fast-paced environment where customer experience and operational efficiency dictate success. With the advent of the digital age, consumers increasingly expect seamless, on-demand services, including the ability to discover restaurants, view menus, and book tables online. Traditionally, table reservations have relied on manual ledger entries, phone calls, or walk-ins. This manual approach often leads to long waiting queues, overbooking, and miscommunication between staff and customers.
+As urban populations grow and the dining-out culture expands, the need for a streamlined, digital reservation system has become imperative. While third-party aggregators exist, they often charge exorbitant commissions and lack specialized tools for real-time table management on the restaurant floor. 
+To modernize this experience, "SmartDine" leverages the MERN stack to create a sophisticated, real-time table reservation ecosystem. By integrating cutting-edge technologies like WebSockets for live updates, Artificial Intelligence (Gemini) for personalized recommendations, and secure payment gateways (Razorpay), SmartDine transforms how diners interact with restaurants and how restaurant owners manage their physical space.
+
+1.2 Need for the System
+The transition from manual to digital restaurant management is no longer a luxury but a necessity. The key reasons driving the need for SmartDine include:
+Firstly, the lack of real-time visibility into table availability frustrates customers who arrive only to face long wait times. A live synchronization system is needed so users can see exactly which tables are free at any given moment.
+Secondly, restaurants face the challenge of "no-shows," which lead to revenue loss. Implementing a secure, nominal booking fee system is necessary to ensure commitment and reduce empty tables.
+Thirdly, customers often struggle to discover new restaurants that match their specific mood, budget, and dietary preferences. A smart, AI-driven recommendation engine is needed to curate personalized dining options, enhancing the discovery phase.
+Finally, restaurant owners require a centralized dashboard to manage their inventory (tables), track upcoming bookings, and analyze performance metrics without relying on fragmented, paper-based systems.
+
+1.3 Problem Definition
+Despite the proliferation of food delivery apps, the dine-in reservation experience remains fragmented and inefficient. The primary challenges in the current landscape include:
+• Lack of Real-Time Table Sync: When a walk-in customer is seated, online platforms often do not reflect this instantly, leading to double-booking and customer dissatisfaction.
+• Inefficient Discovery: Users rely on generic ratings rather than personalized, context-aware recommendations that consider their specific current mood or budget.
+• High Abandonment Rates: Without financial commitment (like a booking fee), users frequently reserve tables and fail to show up, harming restaurant operations.
+• Fragmented Management: Restaurant staff often use multiple tools—one for reservations, another for walk-ins, and yet another for payments—creating operational chaos.
+• Poor User Interface (UI): Many existing systems are utilitarian and lack the premium, engaging visual aesthetics expected by modern users, reducing platform retention.
+
+1.4 Objective of the Project
+The primary objective of the SmartDine project is to build a professional-grade, highly aesthetic MERN stack application that streamlines the restaurant reservation process. 
+Specific objectives include:
+• To design a premium, glassmorphism-inspired UI with modern animations that provides a superior user experience.
+• To implement Role-Based Access Control (RBAC) supporting three distinct portals: User (Customer), Restaurant Partner, and Admin.
+• To integrate Socket.io for bidirectional, real-time synchronization of table statuses (e.g., Available, Booked, Occupied) across all connected clients.
+• To facilitate secure transaction processing by integrating Razorpay for a standard ₹50 reservation fee.
+• To integrate Google Gemini AI to function as a smart conversational chatbot and an intelligent recommendation engine based on user preferences.
+
+1.5 Feasibility Study (Technical, Operational, Economic)
+1.5.1 Technical Feasibility
+The system utilizes the highly popular and robust MERN stack (MongoDB, Express.js, React.js, Node.js). These technologies are asynchronous, highly scalable, and rely on a single programming language (JavaScript) across both frontend and backend. Features like WebSockets (Socket.io) are natively supported in the Node ecosystem. Cloud deployment via Render and Vercel, along with MongoDB Atlas, ensures the system can be hosted securely without specialized hardware. The project is highly technically feasible.
+
+1.5.2 Operational Feasibility
+SmartDine is designed with intuitive, role-specific dashboards. Customers can easily discover and book tables through a visually appealing public interface. Restaurant owners receive a dedicated dashboard to manage their layout, update table statuses, and verify bookings via QR codes. The clear separation of concerns ensures that the learning curve for all users is minimal, guaranteeing high operational adoption and feasibility in a real-world restaurant environment.
+
+1.5.3 Economic Feasibility
+The platform is built almost entirely on open-source technologies (React, Node, Express) and free-tier cloud services (MongoDB Atlas, Render, Vercel). The integration of Razorpay allows for immediate monetization via booking fees. Furthermore, the AI integration utilizes the free tier of the Google Gemini API. This eliminates the need for expensive software licenses or heavy initial infrastructure investments, making the project highly economically feasible and viable for future commercial scaling.
+
+CHAPTER 2: LITERATURE REVIEW
+
+2.1 Existing Systems
+The restaurant reservation space is currently dominated by major aggregators such as OpenTable, Zomato (Dineout), and Yelp Reservations. Early systems were basic web directories where users could find restaurant phone numbers to make manual bookings. As technology progressed, platforms evolved to offer digital booking slots based on time and party size.
+Currently, point-of-sale (POS) integrated systems allow restaurants to manage their floor plans digitally. Applications like Dineout allow users to reserve seats and avail discounts. Furthermore, review-centric platforms like Yelp and Google Maps have integrated basic booking functionalities directly into their search interfaces.
+
+2.2 Limitations of Existing Systems
+While existing platforms are functional, they suffer from several significant limitations:
+• Delayed Synchronization: Many platforms batch-update their availability. A table marked free online might already be occupied by a walk-in, leading to conflicts upon arrival.
+• High Commissions: Third-party platforms often charge restaurants high per-cover fees, heavily reducing the restaurant's profit margins.
+• Lack of Contextual AI: Current search functionalities rely on static filters (e.g., "Italian", "Under $50"). They lack conversational AI that can understand complex user moods or specific, multi-variable requests.
+• Separation of Walk-ins and Online Bookings: Many restaurants use separate systems for managing floor walk-ins versus online reservations, causing administrative friction.
+
+2.3 Related Research Work
+Recent research in hospitality technology has heavily focused on the integration of the Internet of Things (IoT) and predictive analytics. Studies demonstrate that real-time table tracking using weight sensors or beacon technology can optimize table turnover rates. Furthermore, research into Machine Learning applications in the dining sector highlights how analyzing past dining behaviors and reviews can accurately predict future user preferences, indicating a strong trend toward hyper-personalized dining experiences.
+
+2.4 Summary of Literature
+The literature and market analysis indicate a clear shift toward real-time, data-driven hospitality solutions. While current commercial systems successfully digitized the initial booking step, they fall short in real-time execution, AI-driven discovery, and providing a unified, low-friction management dashboard for restaurant owners. The SmartDine platform is formulated to bridge these specific gaps by combining real-time WebSockets with cutting-edge Generative AI within a scalable MERN architecture.
+
+CHAPTER 3: PROPOSED METHODOLOGY
+
+3.1 Problem Formulation
+The core challenge is to design a platform that must simultaneously serve three distinct user bases (Customers looking for tables, Restaurants managing inventory, and Admins overseeing the platform) in absolute real-time. The system must prevent race conditions (e.g., two users booking the same table simultaneously), ensure payment security before confirming a booking, and provide an intelligent way for users to discover dining options without relying on static search filters.
+
+3.2 System Architecture
+SmartDine employs a Three-Tier Client-Server Architecture:
+1. Presentation Layer (Frontend): Developed using React.js and Tailwind CSS. It features a highly aesthetic, glassmorphism design with Framer Motion animations. It handles routing, state management (Zustand), and real-time UI updates.
+2. Application Layer (Backend): Built on Node.js and Express.js. It exposes RESTful APIs for CRUD operations and maintains a WebSocket (Socket.io) server for pushing real-time table status updates to connected clients. It also handles external API integrations (Razorpay, Gemini).
+3. Data Layer (Database): Utilizes MongoDB (via Mongoose ODM) to store relational-style data in a NoSQL format, ensuring flexibility and rapid querying for collections like Users, Restaurants, Tables, and Bookings.
+
+3.3 Flow Diagram
+(Diagrams referenced in List of Figures)
+• User Flow: User searches for a restaurant (or uses AI Chatbot) -> Views real-time table map -> Selects Date, Time, and Table -> Pays ₹50 via Razorpay -> Receives Booking Confirmation and QR Code.
+• Restaurant Flow: Logs into Dashboard -> Views active bookings -> Updates table statuses (Available/Occupied) -> Changes reflect instantly on the User application via WebSockets.
+
+3.4 ER Diagram
+The database schema consists of several interconnected entities:
+• User: Contains authentication details, roles, and profile information.
+• Restaurant: Contains details like name, cuisine, location, approval status, and linked User ID (Owner).
+• Table: Linked to a Restaurant ID. Contains table number, capacity, and real-time status.
+• Booking: Links a User, a Restaurant, and a Table. Contains date, time, payment status, and a unique QR code identifier.
+
+3.5 Technologies Used
+• Frontend: React.js, Vite, Tailwind CSS, Framer Motion, Zustand (State Management), Lucide React (Icons).
+• Backend: Node.js, Express.js, Socket.io (WebSockets).
+• Database: MongoDB, Mongoose.
+• Integrations: Razorpay API (Payments), Google Generative AI / Gemini (AI Chatbot & Recommendations).
+• Security: JSON Web Tokens (JWT), Bcrypt (Password Hashing).
+
+3.6 Software/Hardware Requirements
+Software: Operating System (Windows/macOS/Linux), Web Browser (Chrome/Firefox/Edge), Node.js (v18+), Code Editor (VS Code), Git.
+Hardware: Standard PC/Laptop with minimum 4GB RAM, 20GB Storage, and an active internet connection.
+
+CHAPTER 4: IMPLEMENTATION & RESULT ANALYSIS
+
+4.1 Module-wise Description
+Authentication & RBAC Module: Secure registration and login using JWT. The system identifies the user's role (admin, restaurant, user) and serves the appropriate dashboard, preventing unauthorized route access.
+
+Restaurant & Table Management Module (Partner Portal): Allows approved restaurant owners to manage their profile, upload images, and define their table layout. Owners can toggle table statuses between "Available", "Booked", and "Occupied". 
+
+Real-Time Booking Module: Utilizes Socket.io. When a table status changes, the backend emits an event broadcast to all clients viewing that restaurant, preventing double-booking by immediately graying out reserved tables on the UI.
+
+Payment Integration Module: Before a booking is finalized, an order is generated via the Razorpay API. The user completes the transaction through the Razorpay checkout overlay. Upon success, the backend verifies the payment signature and confirms the booking.
+
+AI Discovery Module: Integrates Google's Gemini 2.0 Flash model. It features a conversational chatbot that can answer general queries and specifically recommend restaurants from the platform's database based on natural language processing of the user's mood, budget, and cuisine preferences.
+
+Admin Dashboard Module: Provides the platform owner with oversight capabilities to approve/reject new restaurant registrations, view system-wide statistics, and manage users.
+
+4.2 Coding Snippets
+(Refer to Appendix for specific implementation details of the Socket.io connection, Razorpay order generation, and Gemini AI prompt structuring).
+
+4.3 Testing Strategy
+The system underwent rigorous testing:
+• Unit Testing: Validated Mongoose schema validation and password hashing.
+• Integration Testing: Ensured the Razorpay payment verification webhook correctly updated the Booking document status.
+• Real-time Testing: Opened multiple browser windows to verify that booking a table in one window immediately locked the table in the other window via WebSockets.
+• AI Edge-Case Testing: Implemented a multi-model fallback chain (gemini-2.0-flash-lite -> gemini-2.0-flash -> gemini-1.5-flash) to ensure the AI chatbot remains functional even if a specific model hits its API rate limit (429 errors).
+
+4.4 Input/Output Screenshots
+(Screenshots of the Glassmorphism Home Page, Real-time Table Selection Grid, AI Chatbot interface, and Admin Dashboard to be attached).
+
+4.5 Comparison with Existing Solutions
+Unlike standard platforms that rely on page refreshes, SmartDine's WebSocket integration ensures absolute real-time accuracy. The inclusion of a customized Generative AI assistant provides a hyper-personalized discovery experience that static filtering systems (like those on traditional aggregator apps) cannot match.
+
+4.6 Inference from Results
+The implementation successfully demonstrated that integrating WebSockets with a MERN backend virtually eliminates double-booking race conditions. The Razorpay integration successfully processed test transactions securely. Furthermore, the AI recommendation engine successfully parsed user sentiment and returned accurate, dynamically ranked restaurant choices, proving the viability of LLMs in hospitality applications.
+
+CHAPTER 5: CONCLUSION
+
+5.1 Summary of Work
+The SmartDine project successfully delivered a complete, professional-grade table reservation platform. From the highly responsive and aesthetically premium frontend to the robust, real-time backend, the system addresses the core inefficiencies of modern restaurant booking. The integration of modern APIs (Razorpay, Gemini) elevated the application from a basic CRUD platform to an intelligent, commercial-ready product.
+
+5.2 Achievements
+• Successfully implemented a zero-latency table synchronization system using Socket.io.
+• Integrated a highly intelligent, conversational AI assistant using Google Gemini with robust fallback handling.
+• Established a secure financial workflow utilizing Razorpay for booking confirmations.
+• Designed a visually stunning, mobile-responsive UI leveraging advanced CSS techniques like glassmorphism and Framer Motion.
+
+CHAPTER 6: FUTURE SCOPE
+
+6.1 Limitations
+Currently, the system relies on active internet connectivity; offline capabilities for the restaurant dashboard are limited. Additionally, while the AI provides excellent recommendations, it currently relies on the user initiating a conversation rather than proactively suggesting dining options based on past user behavior.
+
+6.2 Recommendations for Enhancement
+Future iterations of SmartDine could include:
+• POS Integration: Deep integration with existing restaurant Point-of-Sale systems so that billing and table turnover happen automatically without manual status updates by the staff.
+• Predictive Analytics: Utilizing Machine Learning to predict high-demand times and dynamically adjust reservation fees (surge pricing) based on real-time demand.
+• Native Mobile Application: Developing a React Native application to provide features like push notifications for booking reminders and location-based restaurant suggestions.
+
+REFERENCES
+
+1. MongoDB Documentation. "Mongoose ODM v6.0." MongoDB Inc.
+2. React.js Official Documentation. Meta Platforms, Inc.
+3. Socket.IO Documentation. "Real-time bidirectional event-based communication."
+4. Razorpay Developer Docs. "Payment Gateway Integration."
+5. Google AI Studio. "Gemini API Documentation & Prompt Engineering."
+6. Tailwind CSS Framework. "Utility-First CSS."
+
+APPENDICES
+• A: Source Code (Socket.io event handlers, Gemini API integration)
+• B: Screenshots (UI Dashboards, Chatbot interaction)
+• C: Glossary (MERN, WebSockets, LLM, REST)
