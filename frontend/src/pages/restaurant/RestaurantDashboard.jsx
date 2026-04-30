@@ -130,7 +130,28 @@ const RestaurantDashboard = () => {
       </div>
 
       {/* Main */}
-      <div className="md:ml-64 flex-1 p-6 md:p-10">
+      <div className="md:ml-64 flex-1 p-4 sm:p-6 md:p-10 w-full max-w-full overflow-hidden">
+        {/* Mobile Header & Restaurant Selector */}
+        <div className="md:hidden flex flex-col gap-4 mb-6 pb-4 border-b border-white/5">
+          <div className="flex justify-between items-center">
+            <Link to="/" className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-accent to-accent-2 flex items-center justify-center shadow-lg shadow-accent/20">
+                <Utensils className="text-white" size={16} />
+              </div>
+              <span className="text-lg font-extrabold tracking-tight">Partner<span className="text-accent">Portal</span></span>
+            </Link>
+            <button onClick={() => { logout(); navigate('/'); }} className="p-2 text-danger bg-danger/10 hover:bg-danger/20 rounded-lg transition-colors">
+              <LogOut size={18} />
+            </button>
+          </div>
+          {restaurants.length > 1 && (
+            <select value={selectedRest?._id || ''} onChange={e => setSelectedRest(restaurants.find(r => r._id === e.target.value))}
+              className="w-full input-field pl-3 py-2.5 text-xs bg-surface/50">
+              {restaurants.map(r => <option key={r._id} value={r._id} className="bg-surface text-white">{r.name}</option>)}
+            </select>
+          )}
+        </div>
+
         {/* Mobile tabs */}
         <div className="md:hidden flex gap-2 mb-6 overflow-x-auto no-scrollbar pb-2">
           {tabs.map(t => (

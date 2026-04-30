@@ -92,7 +92,20 @@ const AdminDashboard = () => {
       </div>
 
       {/* Main */}
-      <div className="md:ml-64 flex-1 p-6 md:p-10">
+      <div className="md:ml-64 flex-1 p-4 sm:p-6 md:p-10 w-full max-w-full overflow-hidden">
+        {/* Mobile Header */}
+        <div className="md:hidden flex justify-between items-center mb-6 pb-4 border-b border-white/5">
+          <Link to="/" className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-accent to-accent-2 flex items-center justify-center shadow-lg shadow-accent/20">
+              <Utensils className="text-white" size={16} />
+            </div>
+            <span className="text-lg font-extrabold tracking-tight">Admin<span className="text-accent">Portal</span></span>
+          </Link>
+          <button onClick={() => { logout(); navigate('/'); }} className="p-2 text-danger bg-danger/10 hover:bg-danger/20 rounded-lg transition-colors">
+            <LogOut size={18} />
+          </button>
+        </div>
+
         {/* Mobile tabs */}
         <div className="md:hidden flex gap-2 mb-6 overflow-x-auto no-scrollbar pb-2">
           {tabs.map(t => (
