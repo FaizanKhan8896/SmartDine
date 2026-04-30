@@ -38,7 +38,7 @@ const Login = () => {
       </div>
       <div className="fixed inset-0 dot-pattern pointer-events-none z-0 opacity-20" />
 
-      <Link to="/" className="absolute top-8 left-8 flex items-center gap-2 z-10">
+      <Link to="/" className="absolute top-8 left-8 hidden sm:flex items-center gap-2 z-10">
         <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-accent to-accent-2 flex items-center justify-center">
           <Utensils className="text-white" size={16} />
         </div>

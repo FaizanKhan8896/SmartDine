@@ -128,7 +128,7 @@ const RestaurantDetail = () => {
         )}
         {/* Thumbnails */}
         {images.length > 1 && (
-          <div className="absolute bottom-8 left-8 z-20 flex gap-2">
+          <div className="absolute bottom-8 left-8 z-20 hidden sm:flex gap-2">
             {images.map((img, i) => (
               <button key={i} onClick={() => setImgIdx(i)} className={`w-14 h-10 rounded-lg overflow-hidden border-2 transition-all ${imgIdx === i ? 'border-accent' : 'border-transparent opacity-60 hover:opacity-100'}`}>
                 <img src={img} alt="" className="w-full h-full object-cover" />
@@ -145,10 +145,10 @@ const RestaurantDetail = () => {
               {restaurant.isVeg && <span className="bg-success/20 backdrop-blur-md border border-success/30 px-3 py-1 rounded-lg text-sm font-bold text-success">Veg Friendly</span>}
             </div>
             <h1 className="text-2xl sm:text-4xl md:text-6xl font-black text-white mb-3 tracking-tight">{restaurant.name}</h1>
-            <div className="flex flex-wrap items-center gap-3 sm:gap-6 text-sm sm:text-base font-medium text-gray-300">
-              <span className="flex items-center gap-2"><MapPin size={16} className="text-accent" /> {restaurant.location}</span>
-              <span className="flex items-center gap-2"><Star size={16} className="fill-warning text-warning" /> {restaurant.rating} ({restaurant.numReviews} reviews)</span>
-              <span className="flex items-center gap-2"><Clock size={16} className="text-accent" /> {restaurant.openTime || '11:00'} - {restaurant.closeTime || '23:00'}</span>
+            <div className="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-1.5 sm:gap-6 text-xs sm:text-base font-medium text-gray-300">
+              <span className="flex items-center gap-1.5"><MapPin size={14} className="text-accent" /> {restaurant.location}</span>
+              <span className="flex items-center gap-1.5"><Star size={14} className="fill-warning text-warning" /> {restaurant.rating} ({restaurant.numReviews} reviews)</span>
+              <span className="flex items-center gap-1.5"><Clock size={14} className="text-accent" /> {restaurant.openTime || '11:00'} - {restaurant.closeTime || '23:00'}</span>
             </div>
           </div>
         </div>
@@ -321,7 +321,7 @@ const RestaurantDetail = () => {
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-gray-400 mb-2 uppercase tracking-wider">Select Table ({availTables.length} available)</label>
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                     {availTables.map(t => (
                       <button key={t._id} type="button" onClick={() => setSelectedTable(t._id)} className={`p-3 rounded-xl border text-center transition-all ${selectedTable === t._id ? 'border-accent bg-accent/10 text-accent' : 'border-white/8 bg-white/3 text-gray-400 hover:border-white/15'}`}>
                         <p className="text-sm font-bold">{t.tableNumber}</p><p className="text-[10px] mt-0.5">{t.capacity} seats</p>
@@ -341,6 +341,7 @@ const RestaurantDetail = () => {
           </div>
         </div>
       </main>
+      <div className="pb-20 sm:pb-0" />
       <Footer />
     </div>
   );

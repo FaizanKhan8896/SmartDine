@@ -28,7 +28,7 @@ const Register = () => {
     <div className="min-h-screen bg-background flex items-center justify-center font-sans relative overflow-hidden py-12">
       <div className="absolute top-[-30%] right-[-20%] w-[60%] h-[60%] rounded-full bg-accent/5 blur-[150px]" />
 
-      <Link to="/" className="absolute top-8 left-8 flex items-center gap-2 z-10">
+      <Link to="/" className="absolute top-8 left-8 hidden sm:flex items-center gap-2 z-10">
         <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-accent to-accent-2 flex items-center justify-center">
           <Utensils className="text-white" size={16} />
         </div>
