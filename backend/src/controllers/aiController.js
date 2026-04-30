@@ -79,8 +79,9 @@ ${restaurants.map(r => `- **${r.name}**: ${r.cuisine} cuisine at ${r.location}. 
 
     } catch (error) {
         console.error("AI Chat Error:", error.message);
+        console.error("AI Chat Full Error:", JSON.stringify(error, Object.getOwnPropertyNames(error)));
         res.json({
-            reply: "I encountered an error processing your request. This might be a temporary issue with the AI service. Please try again in a moment! 🔄",
+            reply: `I encountered an error processing your request. This might be a temporary issue with the AI service. Please try again in a moment! 🔄\n\n_Debug: ${error.message}_`,
             model: "error"
         });
     }
